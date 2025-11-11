@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crypto Alpha Academy - AI Crypto Signals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #111;
+      --text: #eee;
+      --accent: #00ff88;
+      --yellow: #ffd700;
+      --border: #222;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:1200px; margin:auto; padding:0 20px; }
+    header { padding:15px 0; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:100; }
+    .nav { display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-weight:700; font-size:1.4rem; color:var(--accent); }
+    .nav-links a { color:var(--text); margin:0 15px; text-decoration:none; font-weight:500; }
+    .login-btn { background:var(--accent); color:#000; padding:8px 20px; border-radius:25px; font-weight:600; text-decoration:none; }
+    .hero { text-align:center; padding:60px 20px; }
+    .hero h1 { font-size:3.5rem; background:linear-gradient(90deg, var(--yellow), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:15px; }
+    .hero p { max-width:700px; margin:0 auto 25px; opacity:0.8; font-size:1.1rem; }
+    .ai-models { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin:20px 0; }
+    .ai-models span { background:var(--card); padding:6px 14px; border-radius:20px; font-size:0.9rem; border:1px solid var(--border); }
+    .btn { display:inline-block; padding:12px 30px; border-radius:30px; font-weight:600; text-decoration:none; margin:10px 8px; transition:0.3s; }
+    .btn-primary { background:var(--accent); color:#000; }
+    .btn-secondary { background:transparent; color:var(--accent); border:2px solid var(--accent); }
+    .stats { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin:50px 0; }
+    .stat-card { background:var(--card); padding:25px; border-radius:15px; min-width:180px; text-align:center; border:1px solid var(--border); }
+    .stat-card h3 { color:var(--accent); font-size:2rem; margin-bottom:8px; }
+    .signals-section, .strategies, .market, .why-us { padding:60px 0; }
+    .section-title { text-align:center; font-size:2.2rem; margin-bottom:40px; color:var(--yellow); }
+    .signals-empty { text-align:center; padding:60px 20px; opacity:0.6; }
+    .signals-empty i { font-size:3rem; margin-bottom:20px; color:#333; }
+    .market-search { text-align:center; margin-bottom:40px; }
+    .market-search input { width:100%; max-width:500px; padding:15px; border-radius:30px; background:var(--card); border:1px solid var(--border); color:var(--text); font-size:1rem; }
+    .crypto-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px; }
+    .crypto-card { background:var(--card); padding:20px; border-radius:15px; border:1px solid var(--border); }
+    .crypto-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .crypto-name { font-weight:600; }
+    .crypto-change { font-weight:600; }
+    .positive { color:var(--accent); }
+    .negative { color:#ff6b6b; }
+    .crypto-price { font-size:1.8rem; font-weight:700; margin:8px 0; }
+    .crypto-meta { display:flex; justify-content:space-between; font-size:0.85rem; opacity:0.7; }
+    .range-bar { height:4px; background:#222; border-radius:2px; margin:10px 0; overflow:hidden; }
+    .range-fill { height:100%; background:var(--accent); width:60%; }
+    .live-dot { display:inline-block; width:8px; height:8px; background:var(--accent); border-radius:50%; margin-right:6px; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100% {opacity:1;} 50% {opacity:0.5;} }
+    .strategy-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:25px; }
+    .strategy-card { background:var(--card); padding:25px; border-radius:15px; border:1px solid var(--border); }
+    .strategy-icon { font-size:2rem; color:var(--accent); margin-bottom:15px; }
+    .how-it-works { background:#0a0a0a; padding:12px; border-radius:10px; margin-top:15px; font-size:0.9rem; opacity:0.9; }
+    .multi-strategy { text-align:center; background:var(--card); padding:25px; border-radius:15px; margin:50px auto; max-width:800px; border:1px solid var(--border); }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:25px; margin-top:40px; }
+    .why-card { background:var(--card); padding:30px; border-radius:15px; text-align:center; border:1px solid var(--border); }
+    .why-card i { font-size:2.5rem; color:var(--accent); margin-bottom:20px; }
+    .cta { text-align:center; padding:80px 20px; }
+    .cta h2 { font-size:2.5rem; margin-bottom:20px; color:var(--yellow); }
+    .btn-large { padding:16px 40px; font-size:1.1rem; }
+    footer { text-align:center; padding:40px 20px; opacity:0.6; font-size:0.9rem; border-top:1px solid var(--border); }
+    @media (max-width: 768px) {
+      .hero h1 { font-size:2.5rem; }
+      .nav-links { display:none; }
+      .stats { gap:15px; }
+      .stat-card { min-width:140px; padding:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo"><i class="fas fa-brain"></i> Crypto Alpha Academy</div>
+      <div class="nav-links">
+        <a href="#markets">Markets</a>
+        <a href="#strategies">Strategies</a>
+        <a href="#vip">VIP</a>
+      </div>
+      <a href="#login" class="login-btn">Login</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Professional Crypto Signals</h1>
+      <p>Powered by multiple advanced AI models including Grok, DeepSeek, and proprietary algorithms to analyze market trends 24/7 and deliver high-accuracy trading signals.</p>
+      <div class="ai-models">
+        <span><i class="fas fa-brain"></i> Grok AI</span>
+        <span><i class="fas fa-robot"></i> DeepSeek</span>
+        <span><i class="fas fa-microchip"></i> Claude AI</span>
+        <span><i class="fas fa-cogs"></i> GPT-4</span>
+        <span><i class="fas fa-code"></i> Custom Models</span>
+      </div>
+      <a href="#signals" class="btn btn-primary"><i class="fas fa-eye"></i> View AI Signals</a>
+      <a href="#predictions" class="btn btn-secondary"><i class="fas fa-chart-line"></i> AI Predictions</a>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>87%</h3>
+          <p>Average Accuracy</p>
+        </div>
+        <div class="stat-card">
+          <h3>24/7</h3>
+          <p>Market Analysis</p>
+        </div>
+        <div class="stat-card">
+          <h3>1000+</h3>
+          <p>Signals Generated</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Signals -->
+  <section id="signals" class="signals-section">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-brain"></i> Latest AI Signals</h2>
+      <p style="text-align:center; opacity:0.8;">Real-time trading signals powered by advanced machine learning algorithms</p>
+      <div class="signals-empty">
+        <i class="fas fa-brain" style="font-size:4rem; color:#222;"></i>
+        <p>No signals available. Check back soon for AI-powered trading insights!</p>
+        <a href="#signals" class="btn btn-primary">View All Signals →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Market Watch -->
+  <section id="markets" class="market">
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-chart-line"></i> Live Market Watch</h2>
+      <p style="text-align:center; opacity:0.8; margin-bottom:30px;">Track real-time cryptocurrency prices and detailed market analytics</p>
+      <div class="market-search">
+        <input type="text" placeholder="🔍 Search any cryptocurrency..." />
+      </div>
+      <div class="crypto-grid">
+        <!-- BTC -->
+        <div class="crypto-card">
+          <div class="crypto-header">
+            <div class="crypto-name"><i class="fab fa-bitcoin"></i> Bitcoin <small>BTC/USDT</small></div>
+            <div class="crypto-change positive">+1.20%</div>
+          </div>
+          <div class="crypto-price">$105,181.22</div>
+          <div class="crypto-meta">
+            <span>Market Cap<br><b>$2.08T</b></span>
+            <span>24h Volume<br><b>$71.35B</b></span>
+          </div>
+          <div class="range-bar"><div class="range-fill" style="width:68%;"></div></div>
+          <small>24h Range: $104,451 – $108,761</small><br>
+          <small><span class="live-dot"></span> Live Market Data</small>
+        </div>
+
+        <!-- ETH -->
+        <div class="crypto-card">
+          <div class="crypto-header">
+            <div class="crypto-name"><i class="fab fa-ethereum"></i> Ethereum <small>ETH/USDT</small></div>
+            <div class="crypto-change negative">-1.54%</div>
+          </div>
+          <div class="crypto-price">$3,562.62</div>
+          <div class="crypto-meta">
+            <span>Market Cap<br><b>$429.71B</b></span>
+            <span>24h Volume<br><b>$34.35B</b></span>
+          </div>
+          <div class="range-bar"><div class="range-fill" style="width:45%;"></div></div>
+          <small>24h Range: $3,512.25 – $3,640.36</small><br>
+          <small><span class="live-dot"></span> Live Market Data</small>
+        </div>
+
+        <!-- USDT -->
+        <div class="crypto-card">
+          <div class="crypto-header">
+            <div class="crypto-name">Tether <small>USDT/USDT</small></div>
+            <div class="crypto-change positive">~0.01%</div>
+          </div>
+          <div class="crypto-price">$0.999721</div>
+          <div class="crypto-meta">
+            <span>Market Cap<br><b>$133.45B</b></span>
+            <span>24h Volume<br><b>$123.13B</b></span>
+          </div>
+          <div class="range-bar"><div class="range-fill" style="width:50%;"></div></div>
+          <small>24h Range: $0.998 – $1</small><br>
+          <small><span class="live-dot"></span> Live Market Data</small>
+        </div>
+
+        <!-- SOL -->
+        <div class="crypto-card">
+          <div class="crypto-header">
+            <div class="crypto-name">Solana <small>SOL/USDT</small></div>
+            <div class="crypto-change negative">-1.80%</div>
+          </div>
+          <div class="crypto-price">$164.97</div>
+          <div class="crypto-meta">
+            <span>Market Cap<br><b>$91.30B</b></span>
+            <span>24h Volume<br><b>$5.89B</b></span>
+          </div>
+          <div class="range-bar"><div class="range-fill" style="width:42%;"></div></div>
+          <small>24h Range: $164.21 – $171.62</small><br>
+          <small><span class="live-dot"></span> Live Market Data</small>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:30px;">
+        <a href="#dashboard" class="btn btn-secondary">View Full Market Dashboard →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategies -->
+  <section id="strategies" class="strategies">
+    <div class="container">
+      <h2 class="section-title">AI Trading Strategies</h2>
+      <p style="text-align:center; max-width:800px; margin:0 auto 40px; opacity:0.8;">
+        Our advanced AI employs multiple proven strategies to maximize your trading success across different market conditions.
+      </p>
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <div class="strategy-icon">⚡</div>
+          <h3>Scalping</h3>
+          <p>Quick trades capturing small price movements within minutes to hours. Perfect for volatile markets.</p>
+          <div class="how-it-works">
+            <b>How It Works:</b> AI monitors minute-by-minute price action, identifying micro-trends and executing rapid entry/exit signals.
+          </div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon">📈</div>
+          <h3>Swing Trading</h3>
+          <p>Capture medium-term trends over days to weeks. Ideal for sustained price movements.</p>
+          <div class="how-it-works">
+            <b>How It Works:</b> AI analyzes daily and 4-hour charts to identify swing points using trend indicators and momentum oscillators.
+          </div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon">🔄</div>
+          <h3>RSI Divergence</h3>
+          <p>Exploit divergences between price and RSI indicator to predict reversals.</p>
+          <div class="how-it-works">
+            <b>How It Works:</b> When price makes new highs/lows but RSI doesn't confirm, our AI detects potential trend exhaustion.
+          </div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon">📉</div>
+          <h3>Trend Following</h3>
+          <p>Ride strong directional moves by identifying and following established trends.</p>
+          <div class="how-it-works">
+            <b>How It Works:</b> AI uses moving averages, MACD, and volume analysis to confirm trend strength and optimal entry points.
+          </div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon">💥</div>
+          <h3>Breakout Trading</h3>
+          <p>Catch explosive moves when price breaks through key support or resistance levels.</p>
+          <div class="how-it-works">
+            <b>How It Works:</b> Machine learning identifies consolidation patterns and predicts breakout probability with volume confirmation.
+          </div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-icon">🎯</div>
+          <h3>Mean Reversion</h3>
+          <p>Profit from price returning to average after extreme moves in either direction.</p>
+          <div class="how-it-works">
+            <b>How It Works:</b> AI calculates statistical deviations from mean price using Bollinger Bands and standard deviation analysis.
+          </div>
+        </div>
+      </div>
+      <div class="multi-strategy">
+        <h3>Multi-Strategy Advantage</h3>
+        <p>Our AI doesn't rely on a single approach. By combining multiple strategies and adapting to market conditions in real-time, we deliver consistent results across bull, bear, and sideways markets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-us">
+    <div class="container">
+      <h2 class="section-title">Why Choose Crypto Alpha Academy</h2>
+      <p style="text-align:center; opacity:0.8; margin-bottom:40px;">Professional-grade trading tools powered by artificial intelligence</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <i class="fas fa-brain"></i>
+          <h3>AI-Powered Analysis</h3>
+          <p>Advanced machine learning algorithms analyze market patterns and generate high-probability trading signals</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-bullseye"></i>
+          <h3>Precise Targets</h3>
+          <p>Every signal includes exact entry price, take profit levels, and stop loss positions for complete risk management</p>
+        </div>
+        <div class="why-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Risk Protection</h3>
+          <p>Built-in risk management with calculated stop losses and position sizing recommendations for capital preservation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to Trade Smarter?</h2>
+      <p>Join thousands of traders using AI-powered signals to make informed trading decisions</p>
+      <a href="#premium" class="btn btn-primary btn-large"><i class="fas fa-star"></i> Get Premium Access</a>
+      <a href="#free" class="btn btn-secondary btn-large">Try Free AI Predictions</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Crypto Alpha Academy. Powered by AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
